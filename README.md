@@ -528,6 +528,8 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 **Where do my keys go?** The app keeps them in your login Keychain and passes the ones the brain needs (your model's key, the Live model's key, and OpenAI's for voice) to the brain it starts, as environment variables of that one process. A brain you start yourself, and the command line, read your environment instead. Keys are never written to files or logs, and provider errors that echo a key back are scrubbed before they are shown or logged.
 
+**Ollama running, but Freefall can’t find your model?** On the machine running the Freefall brain, check the default endpoint with `curl -fsS http://localhost:11434/v1/models` (use `curl.exe` in Windows PowerShell). If the connection is refused, check that Ollama is running on that host and port. If the request succeeds, look for your model in `data` and use its exact `id`, including the tag, after `ollama:`. An empty `data` array means this server lists no models. If you configured a different base URL, append `/models` to that URL instead.
+
 **My Ollama-compatible endpoint requires a Bearer key.** Set `OLLAMA_API_KEY` in the environment of the process that starts the brain, and the gateway's URL in the brain's config (`~/.config/freefall/config.toml`):
 
 ```toml
